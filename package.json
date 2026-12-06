@@ -1,0 +1,19 @@
+{
+  "name": "covid-linked-scatterplots",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Linked scatterplots for COVID-19 country-level data",
+  "scripts": {
+    "download": "node scripts/download-data.mjs",
+    "audit": "node scripts/audit-data.mjs",
+    "prepare": "npm run download && npm run audit",
+    "test": "node --test",
+    "prepare-data": "node scripts/prepare-data.mjs",
+    "prepare-all": "npm run download && npm run audit && npm run prepare-data",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

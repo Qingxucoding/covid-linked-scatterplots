@@ -1,0 +1,19 @@
+{
+  "sourceProject": "Our World in Data COVID-19 data",
+  "sourceDirectory": "https://github.com/owid/covid-19-data/tree/master/public/data/jhu",
+  "downloadedAt": "2026-10-19T02:10:08.165Z",
+  "files": [
+    {
+      "name": "full_data.csv",
+      "url": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/jhu/full_data.csv",
+      "bytes": 16548981,
+      "sha256": "c07ddfe8cbb9636886f01d4f7f60ef9c214b4b38f2713784dc643c65a0465cf1"
+    },
+    {
+      "name": "locations.csv",
+      "url": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/jhu/locations.csv",
+      "bytes": 9095,
+      "sha256": "84b25263c6362843fafe53937b33eec665f7e54dc1c8a01425ea35874bde2c8d"
+    }
+  ]
+}

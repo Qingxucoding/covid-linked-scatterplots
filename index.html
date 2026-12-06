@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>COVID-19 Linked Scatterplots</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <h1>COVID-19 Linked Scatterplots</h1>
+          <p class="hero-copy">
+            比较各国家/地区在最新日期的累计与新增疫情指标。悬停可联动高亮；点击节点可固定选择并查看完整国家/地区列表。
+          </p>
+        </div>
+        <p class="date-badge"><span>Latest date</span><strong id="latest-date">Loading…</strong></p>
+      </header>
+
+      <section class="status-card" aria-live="polite">
+        <h2>数据准备状态</h2>
+        <dl id="status-grid" class="status-grid">
+          <div>
+            <dt>状态</dt>
+            <dd id="status-message">正在读取最新日期数据…</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="plot-grid" aria-label="COVID-19 linked scatterplots">
+        <article class="plot-card" id="cumulative-card">
+          <header class="card-header">
+            <div>
+              <h2>累计病例与累计死亡</h2>
+            </div>
+            <p class="point-key"><span class="point-swatch" aria-hidden="true"></span>Hover links · click for details</p>
+          </header>
+          <p id="cumulative-summary" class="chart-summary">正在生成图表…</p>
+          <div
+            id="cumulative-chart"
+            class="chart-host"
+            role="img"
+            aria-label="Scatter plot of total COVID-19 cases and total deaths by country on the latest date"
+          ></div>
+          <p id="cumulative-note" class="chart-note"></p>
+        </article>
+
+        <article class="plot-card" id="new-cases-card">
+          <header class="card-header">
+            <div>
+              <h2>新增病例与新增死亡</h2>
+            </div>
+            <p class="point-key"><span class="point-swatch" aria-hidden="true"></span>Click badge for all countries A–Z</p>
+          </header>
+          <p id="new-summary" class="chart-summary">正在生成图表…</p>
+          <div
+            id="new-chart"
+            class="chart-host"
+            role="img"
+            aria-label="Scatter plot of new COVID-19 cases and new deaths by country on the latest date"
+          ></div>
+          <p id="new-note" class="chart-note"></p>
+        </article>
+      </section>
+    </main>
+
+      <section
+        id="selection-panel"
+        class="selection-panel"
+        aria-live="polite"
+        aria-labelledby="selection-title"
+        hidden
+      >
+        <header class="selection-header">
+          <div>
+            <p class="card-kicker">Pinned selection / 固定选择</p>
+            <h2 id="selection-title">Selection</h2>
+            <p id="selection-meta" class="selection-meta"></p>
+          </div>
+          <button id="selection-close" class="selection-close" type="button" aria-label="Close selection details">×</button>
+        </header>
+        <dl id="selection-values" class="selection-values"></dl>
+        <section class="selection-list-block">
+          <div class="selection-list-heading">
+            <h3>Countries / regions</h3>
+            <span id="selection-count" class="selection-count"></span>
+          </div>
+          <p class="selection-list-note">Sorted alphabetically A–Z / 按首字母排序</p>
+          <ul id="selection-countries" class="country-list"></ul>
+        </section>
+      </section>
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+
+    <script src="./vendor/d3.v7.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
+
